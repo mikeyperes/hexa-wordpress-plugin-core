@@ -15,7 +15,7 @@ final class ImportRecords {
     public function __construct( private readonly ImportStorage $storage ) {}
 
     /** Inserts, updates or leaves alone an exactly matched record. */
-    public function apply( ImportDestination $target, SourceItem $item, string $guid, int $id ): string {
+    public function apply( ImportDestination $target, SourceItem $item, string $binding_key, string $identity, int $id ): string {
         $mapping = ( $target->map )( $item );
         $post_values = $this->post_values( $mapping['post'] ?? [] );
         $fields = $this->registered_fields( $mapping['fields'] ?? [] );
@@ -23,12 +23,15 @@ final class ImportRecords {
 
         if ( $created ) {
             // Keep incomplete records off the public site until all fields are saved.
-            $id = $this->post_write( array_merge( $post_values, [
-                'guid' => $guid,
-                'post_status' => 'draft',
-                'post_type' => $target->post_type,
-                'meta_input' => $target->initial_meta,
-            ] ) );
+            $id = $this->storage->insert_draft(
+                $this->post_dates( $post_values ) + [
+                    'post_status' => 'draft',
+                    'post_type' => $target->post_type,
+                    'meta_input' => $target->initial_meta,
+                ],
+                $binding_key,
+                $identity
+            );
         }
 
         $post = get_post( $id );
@@ -36,7 +39,7 @@ final class ImportRecords {
             throw new RuntimeException( 'The import record is unavailable.' );
         }
 
-        $state = $this->storage->state( $id );
+        $state = $this->storage->state( $id, $binding_key );
         $first_run = ! $state['ready'];
         $this->recover_pending( $id, $post, $state );
         $changes = [];
@@ -56,7 +59,7 @@ final class ImportRecords {
 
         if ( [] !== $changes ) {
             $state['pending'] = $changes;
-            $this->storage->save( $id, $state );
+            $this->storage->save( $id, $binding_key, $state );
             $this->post_write( [ 'ID' => $id ] + $changes );
             $post = get_post( $id );
             foreach ( array_keys( $changes ) as $key ) {
@@ -76,7 +79,7 @@ final class ImportRecords {
             if ( ! $this->same( $current, $value ) ) {
                 $state['values'][ $key ] = $current;
                 $state['pending'] = [ $key => $value ];
-                $this->storage->save( $id, $state );
+                $this->storage->save( $id, $binding_key, $state );
                 if ( ! Field::update( $key, $value, $id ) && ! $this->same( Field::get( $key, $id, false ), $value ) ) {
                     throw new RuntimeException( 'An import field could not be written.' );
                 }
@@ -96,7 +99,7 @@ final class ImportRecords {
             ] );
         }
         $state['ready'] = true;
-        $this->storage->save( $id, $state );
+        $this->storage->save( $id, $binding_key, $state );
 
         return $first_run ? 'created' : ( $changed ? 'updated' : 'unchanged' );
     }
@@ -171,16 +174,19 @@ final class ImportRecords {
             : $current === $wanted;
     }
 
-    /** Updates WP through its native API and raises a bounded failure for the run log. */
-    private function post_write( array $data ): int {
+    /** Keeps local and UTC dates paired when WordPress saves a supplied date. */
+    private function post_dates( array $data ): array {
         if ( ! empty( $data['post_date_gmt'] ) && '0000-00-00 00:00:00' !== $data['post_date_gmt'] ) {
             $data['post_date'] = get_date_from_gmt( $data['post_date_gmt'] );
             $data['edit_date'] = true;
         }
 
-        $id = empty( $data['ID'] )
-            ? wp_insert_post( wp_slash( $data ), true )
-            : wp_update_post( wp_slash( $data ), true );
+        return $data;
+    }
+
+    /** Updates an existing post through WordPress so normal save hooks run. */
+    private function post_write( array $data ): int {
+        $id = wp_update_post( wp_slash( $this->post_dates( $data ) ), true );
         if ( is_wp_error( $id ) || ! $id ) {
             throw new RuntimeException( 'WordPress rejected the imported record.' );
         }

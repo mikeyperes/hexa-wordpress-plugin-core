@@ -1,3 +1,7 @@
+## 3.67.6 - 2026-11-29
+
+- Keep source IDs stable when addresses change, bind new and existing posts through one transactional WordPress metadata path, and log each failed or skipped item.
+
 ## 3.67.5 - 2026-11-29
 
 - Add a reusable WordPress import engine and local and RSS adapters.
