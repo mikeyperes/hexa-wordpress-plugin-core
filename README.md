@@ -146,6 +146,11 @@
 - **Use:** `ShortcodeRegistry::add()` with `ShortcodeDefinition`; `( new ShortcodeDisplayRenderer() )->render( $rows, [ title, description ] )` or `ShortcodeCatalogRenderer`; `ShortcodeTester::prepare()` returns `ShortcodeTestResult`.
 - **Code:** `src/ShortcodeRegistry/` (docs: `docs/shortcodes.md`)
 
+### Empty Elementor shortcode widgets
+- **Does:** omits the widget wrapper when a standalone, opted-in shortcode produces no output.
+- **Use:** `ElementorShortcodeVisibility::omit_empty_widgets_for( [ $tag ] )`.
+- **Code:** `src/ShortcodeRegistry/ElementorShortcodeVisibility.php` ([shortcodes](docs/shortcodes.md)).
+
 ### Shortcode breakdown
 - **Does:** explains one shortcode on a settings screen: the shortcode with a copy button, what it does, any alias tags, every attribute with its default, a plain explanation and its choices, and copyable examples.
 - **Use:** `ShortcodeBreakdown::render( [ tag, title, description, aliases, attributes => [ name => [ default, description, options ] ], examples => [ [ label, shortcode ] ] ] )`.

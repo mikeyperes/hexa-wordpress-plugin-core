@@ -1402,6 +1402,8 @@ write progress steps to a transient
 
 ## Shortcodes
 
+Call `ElementorShortcodeVisibility::omit_empty_widgets_for( [ $tag ] )` from the host to omit wrappers around standalone Elementor shortcode widgets that return empty output.
+
 Namespace:
 
 ```text
