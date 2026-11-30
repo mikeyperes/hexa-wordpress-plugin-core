@@ -18,6 +18,11 @@
 
 ## Features
 
+### Content import
+
+- **Does:** Brings public RSS records into a registered WordPress content type, retaining the permanent source identity and the editor’s field changes.
+- **Use:** Configure an ImportDestination, select a SourceAdapter, and run ImportEngine on a host schedule or manual action. See [content import](docs/import.md).
+
 - Existing post-type settings and rewrite signatures can stay in a feature plugin when a shared provider takes over registration.
 
 ### Press-release syndication

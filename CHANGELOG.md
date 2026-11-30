@@ -1,3 +1,7 @@
+## 3.67.5 - 2026-11-29
+
+- Add a reusable WordPress import engine and local and RSS adapters.
+
 ## 3.67.4 - 2026-11-26
 
 - Accept business records with missing or empty optional opening hours.
