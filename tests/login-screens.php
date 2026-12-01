@@ -73,7 +73,7 @@ $card = LoginCard::html( [
 ] );
 $expect( str_contains( $card, '<style id="hexa-login-card-css">' ), 'The card carries its stylesheet.' );
 $expect( str_contains( $card, 'class="hx-login-logo" src="https://example.test/logo.webp"' ), 'The saved logo shows.' );
-$expect( str_contains( $card, '<div class="hx-login-head"><h2 class="hx-login-title">Host sign-in</h2><p class="hx-login-sub">Manage your profile</p></div>' ), 'Title and line render.' );
+$expect( str_contains( $card, '<div class="hx-login-head"><div class="hx-login-title" role="heading" aria-level="2">Host sign-in</div><div class="hx-login-sub">Manage your profile</div></div>' ), 'Title and line render.' );
 $expect( str_contains( $card, 'hx-login-notice hx-login-notice--error" role="alert"><p>Wrong &lt;password&gt;</p>' ), 'Errors are escaped and announced.' );
 $expect( str_contains( $card, 'class="hx-login-notice" role="status"><p>Signed out</p>' ), 'Other notices are status boxes.' );
 $expect( str_contains( $card, '<form id="f"></form><div class="hx-login-footer"><a href="#">Forgot?</a></div>' ), 'Form then footer.' );

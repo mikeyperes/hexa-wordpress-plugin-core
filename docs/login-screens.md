@@ -29,7 +29,7 @@ echo LoginCard::html( [
 ] );
 ```
 
-`styled => false` prints the same HTML with no plugin CSS. The card prints its stylesheet beside itself (a page holds one card), never in every page head.
+`styled => false` prints the same HTML with no plugin CSS. The title is a `div` with a heading role and the card enforces its paragraph spacing and link colors, because page-content templates often restyle every `h2`, `p` and link with selectors no component can outrank. The card prints its stylesheet beside itself (a page holds one card), never in every page head.
 
 ```php
 ( new \Hexa\PluginCore\LoginScreens\WpLoginScreen( LoginTheme::saved() ) )->register();
@@ -44,8 +44,8 @@ Call it on `plugins_loaded` (before wp-login.php runs) and only while the host p
   <div class="hx-login-card">
     <img class="hx-login-logo" src="..." alt="Site" height="68">
     <div class="hx-login-head">
-      <h2 class="hx-login-title">Host sign-in</h2>
-      <p class="hx-login-sub">Manage your profile and events</p>
+      <div class="hx-login-title" role="heading" aria-level="2">Host sign-in</div>
+      <div class="hx-login-sub">Manage your profile and events</div>
     </div>
     <div class="hx-login-notice hx-login-notice--error" role="alert"><p>...</p></div>
     <form>...</form>

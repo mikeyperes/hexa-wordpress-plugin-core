@@ -16,9 +16,10 @@ final class LoginCard {
         if ( '' !== $logo ) {
             $html .= '<img class="hx-login-logo" src="' . esc_url( $logo ) . '" alt="' . esc_attr( (string) get_bloginfo( 'name' ) ) . '" height="68" decoding="async">';
         }
-        $html .= '<div class="hx-login-head"><h2 class="hx-login-title">' . esc_html( (string) ( $args['title'] ?? '' ) ) . '</h2>';
+        // Divs with a heading role, not h2 and p: article templates restyle every h2, p and link in page content.
+        $html .= '<div class="hx-login-head"><div class="hx-login-title" role="heading" aria-level="2">' . esc_html( (string) ( $args['title'] ?? '' ) ) . '</div>';
         if ( '' !== (string) ( $args['subtitle'] ?? '' ) ) {
-            $html .= '<p class="hx-login-sub">' . esc_html( (string) $args['subtitle'] ) . '</p>';
+            $html .= '<div class="hx-login-sub">' . esc_html( (string) $args['subtitle'] ) . '</div>';
         }
         $html .= '</div>';
         foreach ( (array) ( $args['notices'] ?? [] ) as $notice ) {

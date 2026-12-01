@@ -21,7 +21,16 @@ final class LoginStyles {
             . self::fields( $s )
             . $s . ' .login-remember label{display:inline-flex;align-items:center;gap:10px;margin:0;color:#d6dbd8;font-size:14px;cursor:pointer}'
             . $s . ' .login-remember{margin:2px 0 20px}'
-            . $s . ' .hx-login-footer{margin:18px 0 0;text-align:center;font-size:13.5px}'
+            . $s . ' .hx-login-footer{margin:18px 0 0;text-align:center;font-size:13.5px;line-height:1.5}'
+            // The card sits inside a site's page content, whose article rules (paragraph spacing, green underlined
+            // links) are often more specific than any component selector, so these few properties are enforced.
+            . $s . ' p{margin:0 0 16px!important;font-size:inherit!important;line-height:1.5!important;color:inherit!important}'
+            . $s . ' p.login-remember{margin:2px 0 20px!important}'
+            . $s . ' p.login-submit{margin:0!important}'
+            . $s . ' .hx-login-notice p{margin:0!important}'
+            . $s . ' a,' . $s . ' a:visited{color:#a7b0aa!important;text-decoration:none!important;border:0!important;box-shadow:none!important}'
+            . $s . ' a:hover,' . $s . ' a:focus{color:#fff!important;text-decoration:underline!important;text-underline-offset:3px}'
+            . $s . ' .hx-login-notice a{color:inherit!important;text-decoration:underline!important}'
             . '@media (max-width:480px){.hx-login{padding:32px 0}' . $s . '{padding:28px 20px 24px}}';
     }
 
