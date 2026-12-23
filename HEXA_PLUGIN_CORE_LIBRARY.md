@@ -36,6 +36,12 @@ Root namespace: Hexa\PluginCore\
 Source root: src/
 Version source: VERSION
 
+KnowledgeSources\\KnowledgeSources is a Core module for opted-in public documents.
+Register once, supply hexa_knowledge_sources, read items by type and subscribe to
+hexa_knowledge_source_changed. See docs/knowledge-sources.md. During a change
+of host, use ContentTypes\\ContentTypeRegistry::claim before init and check
+::claimed in the fallback registrar.
+
 Current release: 3.67.6
 ```
 

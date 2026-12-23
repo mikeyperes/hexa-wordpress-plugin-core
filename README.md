@@ -19,6 +19,17 @@
 
 ## Features
 
+### Knowledge sources
+- **Does:** Lists explicitly selected public documents and reports publish, change and delete events to local subscribers.
+- **Use:** Register the KnowledgeSources module, then call `KnowledgeSources::sources()`, `::items($type, $page, $size)` or `::document($post)`. See [consumer contract](docs/knowledge-sources.md).
+- **Extend:** `hexa_knowledge_sources` supplies allowed types and IDs. `hexa_knowledge_source_changed` delivers the event, ID, type and document or null.
+- **Code:** `src/KnowledgeSources/KnowledgeSources.php`
+
+### Content type ownership
+- **Does:** Prevents a legacy registrar from overriding a disabled or enabled definition.
+- **Use:** Call `ContentTypeRegistry::claim($definition)` before init. A fallback checks `ContentTypeRegistry::claimed($key)` at init before its own registration.
+- **Code:** `src/ContentTypes/ContentTypeRegistry.php`
+
 ### Host tab navigation
 - **Does:** Uses normal links and browser history for server-rendered tabs, or swaps the panel in place when the host supplies an AJAX action.
 - **Code:** `src/WpAdminTabs/HostTabsRenderer.php`. Run `node tests/host-tabs-navigation.js` to check both modes.

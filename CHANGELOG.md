@@ -1,3 +1,8 @@
+## 3.70.0 - 2026-12-23
+
+- Read selected public documents and notify local consumers about publication, changes and removal.
+- Reserve content type ownership before registration during rolling host upgrades.
+
 ## 3.69.2 - 2026-12-01
 
 - Let server-rendered host tabs follow their links and keep AJAX tabs swapping in place.
