@@ -41,6 +41,31 @@ Email templates support editable HTML sections, sample previews with rendered he
 - **Use:** `LoginCard::html( [ 'title', 'subtitle', 'notices', 'form', 'footer' ] )` on a page; `( new WpLoginScreen( LoginTheme::saved() ) )->register()` for wp-login.php; `LoginTheme::save()` stores the brand.
 - **Code:** `src/LoginScreens/` (docs: `docs/login-screens.md`)
 
+### Strong password
+- **Does:** one set of password rules for a screen, with a checklist that ticks while the person types and the same check on the server. It prints no HTML: the plugin prints its own list and Core sets each rule's state. The rules and the check are an unedited release of [js-hexa-package-strong-password](https://github.com/mikeyperes/js-hexa-package-strong-password).
+- **Use:** define the rules, load the script and print a list in your own markup:
+
+  ```php
+  use Hexa\PluginCore\StrongPassword\{PasswordRules, PasswordScript};
+
+  $rules = new PasswordRules( [ 'min' => 12 ] );                                         // the same object for the page and the server
+  wp_enqueue_script( 'my-screen', $url, [ PasswordScript::register() ], $version, true );
+  $problems = $rules->problems( $password );                                             // on save: [] means it may be used
+  ```
+
+  ```php
+  <input type="password" id="my-password" name="password">
+  <ul data-password-for="my-password" data-password-rules="<?php echo esc_attr( $rules->json() ); ?>">
+  <?php foreach ( $rules->labels() as $id => $words ) : ?>
+      <li data-password-rule="<?php echo esc_attr( $id ); ?>"><?php echo esc_html( $words ); ?></li>
+  <?php endforeach; ?>
+  </ul>
+  ```
+
+  Core sets `data-ok="true"` or `"false"` on each row. `HexaWpCoreStrongPassword.of( input ).passes()` asks before sending, and `.generate()` fills in a password that passes.
+- **Extend:** `min`, `max`, `lower`, `upper`, `digit`, `symbol`, `labels` and `forbid` per screen. See [strong password](docs/strong-password.md).
+- **Code:** `src/StrongPassword/`
+
 ### Moderated form submissions
 
 - **Does:** Saves repeatable submissions with an idempotency key, pending/approved/denied states, decision receipts, and separate mail delivery tracking.

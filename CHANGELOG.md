@@ -1,3 +1,7 @@
+## 3.71.0 - 2026-12-28
+
+- Add password rules with a live checklist and the same check on the server (`StrongPassword`), from js-hexa-package-strong-password 1.1.0. The plugin supplies the markup, the values and the words.
+
 ## 3.70.0 - 2026-12-23
 
 - Read selected public documents and notify local consumers about publication, changes and removal.

@@ -42,7 +42,7 @@ hexa_knowledge_source_changed. See docs/knowledge-sources.md. During a change
 of host, use ContentTypes\\ContentTypeRegistry::claim before init and check
 ::claimed in the fallback registrar.
 
-Current release: 3.67.6
+Current release: 3.71.0
 ```
 
 Do not rename these.
@@ -65,6 +65,7 @@ src/CoreBootstrap/      Hexa\PluginCore\CoreBootstrap
 src/CoreContracts/      Hexa\PluginCore\CoreContracts
 src/CorePackageUpdates/ Hexa\PluginCore\CorePackageUpdates
 src/LoginScreens/       Hexa\PluginCore\LoginScreens
+src/StrongPassword/     Hexa\PluginCore\StrongPassword
 src/CoreRuntime/        Hexa\PluginCore\CoreRuntime
 src/ContentCleanup/     Hexa\PluginCore\ContentCleanup
 src/ContentTypes/       Hexa\PluginCore\ContentTypes
@@ -142,6 +143,8 @@ Use `BrandProfiles\BrandProfile` to normalize the domain, display name, HTTPS lo
 Use `FrontendForms\FieldSchema` for the canonical public field contract and `FrontendForms\RichTextValue` for WordPress-safe WYSIWYG storage plus plain-text projections. Hosts own the actual fields, validation messages, rendering, and submission workflow.
 
 Use `MediaUploads\ImageUploadPolicy` and `MediaUploads\WordPressImageUploader` for JPEG, PNG, and WEBP uploads. The host must verify its nonce and capability before storage and remains responsible for attachment association and retention.
+
+Use `StrongPassword\PasswordRules` for every new-password field: the plugin prints its own list, `StrongPassword\PasswordScript::register()` loads the live check, and `problems()` checks the same rules on the server (`docs/strong-password.md`).
 
 Use `LoginScreens\LoginCard::html()` for a plugin's own sign-in page and `LoginScreens\WpLoginScreen` to dress wp-login.php in the same dark card; both read the brand from `LoginScreens\LoginTheme::saved()` (`docs/login-screens.md`).
 

@@ -70,6 +70,7 @@ src/Map/                Hexa\PluginCore\Map
 src/QueryFilter/        Hexa\PluginCore\QueryFilter
 src/PressReleaseProfiles/ Hexa\PluginCore\PressReleaseProfiles
 src/PublicComponents/   Hexa\PluginCore\PublicComponents
+src/StrongPassword/     Hexa\PluginCore\StrongPassword
 src/SystemEnvironment/  Hexa\PluginCore\SystemEnvironment
 src/Taxonomies/         Hexa\PluginCore\Taxonomies
 src/WpAdminAjax/        Hexa\PluginCore\WpAdminAjax
@@ -126,6 +127,7 @@ Never make a module boot itself at file include time. Modules register hooks fro
 - Put every visitor filter (taxonomy, custom field/ACF, date range, host callback, and host-registered types) in `src/QueryFilter`; public components declare `filters` and never build their own filter SQL, parsing, or controls.
 - Put shared public-component profile sanitizers, profile stores, base-path/URL helpers, shortcode-inert output, public REST caching, and the cache-safe relative-time element in `src/PublicComponents`.
 - Put reusable critical page blueprints, assigned page storage, navigation menu creation, menu structure attachment, and page-to-menu-item tools in `src/SiteStructure`.
+- Put password rules, their server check and the live checklist script in `src/StrongPassword`; hosts own the markup and the values. Never edit `src/StrongPassword/library`: it is a tagged copy of `js-hexa-package-strong-password`.
 - Put activity log abstractions, storage modes, and the shared dark renderer in `src/ActivityLog`.
 - Put shortcode registries, definitions, display renderers, examples, live output, and testing tools in `src/ShortcodeRegistry`.
 - Put reusable native WordPress search-result matching, bounded term parsing, query configuration, and exact-query SQL scoping in `src/SearchQuery`.

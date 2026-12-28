@@ -67,6 +67,7 @@ The package version is stored in the root `VERSION` file. Root `bootstrap.php` s
 | `src/QueryFilter/` | `Hexa\PluginCore\QueryFilter` | Shared declarative visitor filters (taxonomy, custom field/ACF, date range, callback, extensible types): normalization, parsing, SQL, controls, and URL arguments. |
 | `src/PublicComponents/` | `Hexa\PluginCore\PublicComponents` | Shared public-component profile sanitizers and stores, base-path and URL helpers, shortcode-inert output, and public REST caching. |
 | `src/SmartSearch/` | `Hexa\PluginCore\SmartSearch` | Smart search/X-Search AJAX endpoints and reusable typeahead renderers. |
+| `src/StrongPassword/` | `Hexa\PluginCore\StrongPassword` | Password rules per screen, the server check and the live checklist script, from one tagged library. |
 | `src/SystemChecks/` | `Hexa\PluginCore\SystemChecks` | Grouped readiness, launch, schema, and environment checklist renderers. |
 | `src/SystemEnvironment/` | `Hexa\PluginCore\SystemEnvironment` | Safe constants, INI, shell wrappers, size parsing, CPU/memory detection, and byte formatting. |
 | `src/Taxonomies/` | `Hexa\PluginCore\Taxonomies` | Reusable taxonomy definitions, callback-backed registration, and reference UI. |
