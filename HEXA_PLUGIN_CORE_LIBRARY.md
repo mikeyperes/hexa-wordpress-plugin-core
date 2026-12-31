@@ -1826,3 +1826,7 @@ Host plugins register editable templates and scoped sample shortcodes in `EmailT
 ## Loader for public pages
 
 Use `PublicComponents\Loader` wherever a public page waits for something, instead of drawing a spinner. `Loader::enqueue()` prints its styles once and `Loader::html()` prints a ring around an optional mark, one line of text and a retry button. The host sets the `loading`, `slow` and `failed` states. See [Loader](docs/loader.md).
+
+## Live checklist, file drop area and text documents
+
+Use `WpAdminComponents\LiveChecklist` when an owner should see every item of a running job move from waiting to done or skipped, and `WpAdminComponents\FileDrop` wherever an admin screen takes files. `KnowledgeSources\TextFile` reads an uploaded .txt file and `KnowledgeSources\GoogleDoc` a public Google Doc; both throw a `DomainException` whose message can be shown as it is. See [Live checklist](docs/live-checklist.md), [File drop area](docs/file-drop.md) and [Text documents](docs/text-documents.md).

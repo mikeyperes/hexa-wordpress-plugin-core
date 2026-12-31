@@ -1,3 +1,10 @@
+## 3.73.0 - 2026-12-31
+
+- Add a live checklist for admin jobs (`WpAdminComponents\LiveChecklist`): every item by name with its state, reason and date, counts that filter the list, and the task runner's progress bar.
+- Add a file drop area for admin screens (`WpAdminComponents\FileDrop`) with one result line per file.
+- Read uploaded .txt files and public Google Docs as clean text (`KnowledgeSources\TextFile`, `KnowledgeSources\GoogleDoc`).
+- Tell screen readers how far the task runner's progress bar is.
+
 ## 3.72.0 - 2026-12-31
 
 - Add a loader for public pages (`PublicComponents\Loader`): a thin ring around an optional mark, one line of text, and slow and failed states with a button to try again.

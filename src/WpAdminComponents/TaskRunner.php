@@ -71,7 +71,7 @@ final class TaskRunner {
             . '<span data-hpc-runner-progress-text>' . esc_html( (string) ( $args['text'] ?? '' ) ) . '</span></div>'
             . '<span class="hpc-runner-progress-pct" data-hpc-runner-progress-pct></span>'
             . ( ! empty( $args['stop'] ) ? '<button type="button" class="hpc-runner-link" data-hpc-runner-stop>Stop</button>' : '' )
-            . '</div><div class="hpc-runner-meter"><span data-hpc-runner-progress-bar></span></div></div>';
+            . '</div><div class="hpc-runner-meter" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span data-hpc-runner-progress-bar></span></div></div>';
     }
 
     /**
@@ -225,7 +225,7 @@ final class TaskRunner {
                             .then(function(r){return r.text().then(function(t){try{return JSON.parse(t)}catch(e){throw new Error('Server returned an invalid response (HTTP '+r.status+').')}})})
                             .then(function(p){if(!p||!p.success){var d=p&&p.data||{};throw new Error(d.message||d.error||'Request failed.')}return p.data||{}});
                     },
-                    progress:function(done,total,title,msg){if(!ui.progress)return;ui.progress.hidden=false;var pct=total?Math.min(100,Math.round(done/total*100)):0;if(ui.title)ui.title.textContent=title||'';if(ui.text)ui.text.textContent=msg||'';if(ui.pct)ui.pct.textContent=pct+'%';if(ui.bar)ui.bar.style.width=pct+'%'},
+                    progress:function(done,total,title,msg){if(!ui.progress)return;ui.progress.hidden=false;var pct=total?Math.min(100,Math.round(done/total*100)):0;if(ui.title)ui.title.textContent=title||'';if(ui.text)ui.text.textContent=msg||'';if(ui.pct)ui.pct.textContent=pct+'%';if(ui.bar){ui.bar.style.width=pct+'%';ui.bar.parentNode.setAttribute('aria-valuenow',pct)}},
                     hideProgress:function(){if(ui.progress)ui.progress.hidden=true},
                     log:function(level,message,time){if(!ui.log)return;level=text(level||'info').toLowerCase();var row=document.createElement('div');row.className='hpc-runner-log-row';row.innerHTML='<span class="hpc-runner-log-time">'+esc(time||now())+'</span><span class="hpc-runner-log-dot '+esc(level)+'"></span><span class="hpc-runner-log-message">'+esc(message)+'</span>';ui.log.appendChild(row);ui.log.scrollTop=ui.log.scrollHeight;logged++;if(ui.logCount)ui.logCount.textContent=logged},
                     logs:function(entries){(entries||[]).forEach(function(e){runner.log(e.level,e.message,e.time)})},

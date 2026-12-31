@@ -17,6 +17,8 @@
 - Dark sign-in card and login screen: `docs/login-screens.md`
 - Admin cards, buttons, pills, collapsibles: `docs/ui.md`
 - Task runner dashboard: `docs/task-runner.md`
+- Live checklist: `docs/live-checklist.md`
+- File drop area: `docs/file-drop.md`
 
 ## Features
 
@@ -25,6 +27,11 @@
 - **Use:** Register the KnowledgeSources module, then call `KnowledgeSources::sources()`, `::items($type, $page, $size)` or `::document($post)`. See [consumer contract](docs/knowledge-sources.md).
 - **Extend:** `hexa_knowledge_sources` supplies allowed types and IDs. `hexa_knowledge_source_changed` delivers the event, ID, type and document or null.
 - **Code:** `src/KnowledgeSources/KnowledgeSources.php`
+
+### Text files and public Google Docs
+- **Does:** reads an uploaded .txt file, whatever way it was saved, or a Google Doc anyone with the link can view, as clean text with its name. Everything else is refused with a plain reason.
+- **Use:** `TextFile::from_upload( $_FILES['file'], $max_bytes )` and `GoogleDoc::read( $link )`; both return `title` and `text` and throw `DomainException` with the words to show. See [text documents](docs/text-documents.md).
+- **Code:** `src/KnowledgeSources/TextFile.php`, `src/KnowledgeSources/GoogleDoc.php`. Test: `php tests/text-documents.php`.
 
 ### Content type ownership
 - **Does:** Prevents a legacy registrar from overriding a disabled or enabled definition.
@@ -174,6 +181,18 @@ Email templates support editable HTML sections, sample previews with rendered he
 - **Use:** `TaskRunner::header()`, `segments()`, `stats()`, `progress()`, `log()`, `render_assets()`; in the browser `HexaWpCoreTaskRunner.post()`, `queue()` (one at a time, or `concurrency` for read-only steps) and `loop()` (batches).
 - **Style:** root class `hpc-runner-app`.
 - **Code:** `src/WpAdminComponents/TaskRunner.php` (docs: `docs/task-runner.md`)
+
+### Live checklist
+- **Does:** lists every item of a running job by name under its group, each moving from waiting to done, skipped or needing attention, with a reason or date per item, live counts that filter the list, and the task runner's progress bar.
+- **Use:** `LiveChecklist::render( [ 'label', 'words', 'groups' ] )`; in the browser `HexaWpCoreLiveChecklist.create( root )` with `update( { id: [ state, note ] } )`, `begin()`, `rest()` and `progress( title, text )`.
+- **Style:** `hpc-checklist-*` classes.
+- **Code:** `src/WpAdminComponents/LiveChecklist.php` (docs: `docs/live-checklist.md`). Test: `php tests/live-checklist.php`.
+
+### File drop area
+- **Does:** a place to drop or choose files, with one line per file that says what became of it. A wrong kind, an empty file or one that is too large is refused at once.
+- **Use:** `FileDrop::render( [ 'id', 'label', 'help', 'extensions', 'max_bytes', 'multiple' ] )`; the accepted files arrive in the bubbling `hpc-files` event, and `HexaWpCoreFileDrop.report( drop, name, state, message )` writes a file's line.
+- **Style:** `hpc-file-drop-*` classes.
+- **Code:** `src/WpAdminComponents/FileDrop.php` (docs: `docs/file-drop.md`). Test: `php tests/live-checklist.php`.
 
 ### Colour controls and brand colours
 - **Does:** one colour picker (picker, hex, RGB, swatch, copy, import site colour, inherit), a paired primary/secondary picker with Elementor import, and the template colour flow (original, site primary, site secondary, custom); reads the site's brand colours from HWS Base Tools and Elementor.
