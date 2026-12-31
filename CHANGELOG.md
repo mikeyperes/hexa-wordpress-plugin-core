@@ -1,3 +1,7 @@
+## 3.72.0 - 2026-12-31
+
+- Add a loader for public pages (`PublicComponents\Loader`): a thin ring around an optional mark, one line of text, and slow and failed states with a button to try again.
+
 ## 3.71.0 - 2026-12-28
 
 - Add password rules with a live checklist and the same check on the server (`StrongPassword`), from js-hexa-package-strong-password 1.1.0. The plugin supplies the markup, the values and the words.

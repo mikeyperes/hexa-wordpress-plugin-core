@@ -1822,3 +1822,7 @@ Use the shared AjaxGuard methods for WordPress nonce and capability checks when 
 Host plugins register editable templates and scoped sample shortcodes in `EmailTemplates`. The `SignedActions` module provides record-bound, seven-day links with a confirmation page and atomic single-use enforcement. See [the setup and testing contract](docs/email-templates-and-signed-actions.md).
 
 `SubmissionStore::moderated($collection)` adds a scoped repeatable submission store, idempotent inserts, review statuses, and delivery receipts. See [repeatable, moderated submissions](docs/frontend-forms.md#repeatable-moderated-submissions).
+
+## Loader for public pages
+
+Use `PublicComponents\Loader` wherever a public page waits for something, instead of drawing a spinner. `Loader::enqueue()` prints its styles once and `Loader::html()` prints a ring around an optional mark, one line of text and a retry button. The host sets the `loading`, `slow` and `failed` states. See [Loader](docs/loader.md).

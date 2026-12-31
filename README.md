@@ -13,6 +13,7 @@
 - Image zoom viewer: `docs/image-zoom.md`
 - Item links and lightbox: `docs/item-link.md`
 - Relative time: `docs/relative-time.md`
+- Loader for public pages: `docs/loader.md`
 - Dark sign-in card and login screen: `docs/login-screens.md`
 - Admin cards, buttons, pills, collapsibles: `docs/ui.md`
 - Task runner dashboard: `docs/task-runner.md`
@@ -458,6 +459,12 @@ Email templates support editable HTML sections, sample previews with rendered he
 - **Style:** `--hmap-*` CSS variables, including the base map.
 - **Extend:** `hexa_plugin_core_map_register`.
 - **Code:** `src/Map/` (docs: `docs/map.md`)
+
+### Loader for public pages
+- **Does:** one calm loader for any public page: a thin ring turning around an optional mark such as the company's icon, one line of text, and a "Try again" button when the wait is slow or has failed. Screen readers hear each state, and with reduced motion the ring stands still.
+- **Use:** `Loader::enqueue()`, then `echo Loader::html( [ 'label', 'slow', 'failed', 'retry', 'mark', 'class' ] )`. `Loader::css()` returns the styles for a host that prints its own. The host sets `data-hexa-loader` to `loading`, `slow` or `failed`; Core ships no script for it.
+- **Style:** `--hexa-loader-size`, `--hexa-loader-line`, `--hexa-loader-color`, `--hexa-loader-text`, `--hexa-loader-radius`.
+- **Code:** `src/PublicComponents/Loader.php` (docs: `docs/loader.md`). Test: `php tests/loader.php`.
 
 ### Public components
 - **Does:** shared pieces for public pages: the image zoom viewer (hover preview, full-screen pinch zoom), item links and the in-page lightbox (worded Previous and Next with the item's place, stepping smoothly through the component's items, the open item kept in the address as `?hlb=<post ID>` so a reload reopens it), cache-safe "5 min ago" times, and the profile store and request helpers behind Search, Calendar and Map.
