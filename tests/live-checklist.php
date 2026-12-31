@@ -24,6 +24,7 @@ function wp_json_encode( mixed $value ): string {
 }
 
 $root = dirname( __DIR__ ) . '/src/WpAdminComponents/';
+require dirname( __DIR__ ) . '/src/WpAdminAjax/AjaxClient.php';
 foreach ( [ 'CoreUi', 'DynamicButton', 'TaskRunner', 'LiveChecklist', 'FileDrop' ] as $class ) {
     require $root . $class . '.php';
 }

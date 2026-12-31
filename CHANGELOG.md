@@ -1,3 +1,10 @@
+## 3.74.0 - 2026-12-31
+
+- Add settings that save themselves (`WpAdminComponents\AutoSave`): every change is stored when it is made and confirmed beside it, one request at a time, without a Save button.
+- Add one-at-a-time saves on the server (`WpAdminAjax\SaveLock`), so two saves of the same settings never undo each other.
+- Add the loader for admin screens (`WpAdminComponents\AdminLoader`) with an inline form, a slow state and a button to try again.
+- Add one browser client for guarded requests (`WpAdminAjax\AjaxClient`); the task runner uses it too.
+
 ## 3.73.0 - 2026-12-31
 
 - Add a live checklist for admin jobs (`WpAdminComponents\LiveChecklist`): every item by name with its state, reason and date, counts that filter the list, and the task runner's progress bar.

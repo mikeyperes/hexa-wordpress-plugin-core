@@ -19,6 +19,7 @@
 - Task runner dashboard: `docs/task-runner.md`
 - Live checklist: `docs/live-checklist.md`
 - File drop area: `docs/file-drop.md`
+- Settings that save themselves: `docs/auto-save.md`
 
 ## Features
 
@@ -193,6 +194,18 @@ Email templates support editable HTML sections, sample previews with rendered he
 - **Use:** `FileDrop::render( [ 'id', 'label', 'help', 'extensions', 'max_bytes', 'multiple' ] )`; the accepted files arrive in the bubbling `hpc-files` event, and `HexaWpCoreFileDrop.report( drop, name, state, message )` writes a file's line.
 - **Style:** `hpc-file-drop-*` classes.
 - **Code:** `src/WpAdminComponents/FileDrop.php` (docs: `docs/file-drop.md`). Test: `php tests/live-checklist.php`.
+
+### Settings that save themselves
+- **Does:** a settings screen without a Save button: every change is stored when it is made and confirmed beside it, one request at a time. A refused value stays with its reason, an unfinished one waits, and saves from two windows never undo each other.
+- **Use:** mark each setting with `AutoSave::UNIT`, call `HexaWpCoreAutoSave.attach( form, { url, fields, ready, saved } )`, and merge the posted part inside `SaveLock::run( name, work, options )`.
+- **Style:** `hpc-autosave` with `data-state`.
+- **Code:** `src/WpAdminComponents/AutoSave.php`, `src/WpAdminAjax/SaveLock.php` (docs: `docs/auto-save.md`). Test: `php tests/auto-save.php`, `node tests/auto-save.js`.
+
+### Loader and requests for admin screens
+- **Does:** Core's loader for a part of a screen that fills in later, as a block or one line, and the one request it waits for. It says when the wait is long and offers to try again when it failed, with the reason.
+- **Use:** `AdminLoader::render( [ 'label', 'compact', 'hidden' ] )`; in the browser `HexaWpCoreLoader.run( loader, work )` and `HexaWpCoreAjax.post( url, fields )`.
+- **Style:** `hpc-loader` and the `--hexa-loader-*` properties.
+- **Code:** `src/WpAdminComponents/AdminLoader.php`, `src/WpAdminAjax/AjaxClient.php` (docs: `docs/loader.md`, `docs/wp-admin-ajax.md`).
 
 ### Colour controls and brand colours
 - **Does:** one colour picker (picker, hex, RGB, swatch, copy, import site colour, inherit), a paired primary/secondary picker with Elementor import, and the template colour flow (original, site primary, site secondary, custom); reads the site's brand colours from HWS Base Tools and Elementor.

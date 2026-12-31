@@ -55,6 +55,8 @@ TypographyControl
 TemplateSelectionControl
 TaskRunner (task-runner.md)
 LiveChecklist (live-checklist.md)
+AdminLoader (loader.md)
+AutoSave (auto-save.md)
 FileDrop (file-drop.md)
 ```
 
