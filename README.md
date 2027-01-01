@@ -17,6 +17,7 @@
 - Dark sign-in card and login screen: `docs/login-screens.md`
 - Admin cards, buttons, pills, collapsibles: `docs/ui.md`
 - Task runner dashboard: `docs/task-runner.md`
+- Structured text of a page: `docs/structured-text.md`
 - Live checklist: `docs/live-checklist.md`
 - File drop area: `docs/file-drop.md`
 - Settings that save themselves: `docs/auto-save.md`
@@ -28,6 +29,11 @@
 - **Use:** Register the KnowledgeSources module, then call `KnowledgeSources::sources()`, `::items($type, $page, $size)` or `::document($post)`. See [consumer contract](docs/knowledge-sources.md).
 - **Extend:** `hexa_knowledge_sources` supplies allowed types and IDs. `hexa_knowledge_source_changed` delivers the event, ID, type and document or null.
 - **Code:** `src/KnowledgeSources/KnowledgeSources.php`
+
+### A page as structured text (3.75.0)
+- **Does:** reads a public post the way a signed-out visitor gets it and writes it as plain text that keeps its structure: `## ` headings, one line per paragraph, `- ` list items and table rows. Menus, breadcrumbs, forms, buttons, lists of other posts and shortcodes stay out.
+- **Use:** `StructuredText::from_html( VisitorContent::html( $post ) )`, for a post `KnowledgeSources` returned. See [structured text](docs/structured-text.md).
+- **Code:** `src/KnowledgeSources/StructuredText.php`, `src/KnowledgeSources/VisitorContent.php`, `src/PublicComponents/ElementorVisitorHtml.php`. Test: `php tests/structured-text.php`.
 
 ### Text files and public Google Docs
 - **Does:** reads an uploaded .txt file, whatever way it was saved, or a Google Doc anyone with the link can view, as clean text with its name. Everything else is refused with a plain reason.

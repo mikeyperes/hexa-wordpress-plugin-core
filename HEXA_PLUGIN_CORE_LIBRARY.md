@@ -1829,6 +1829,8 @@ Use `PublicComponents\Loader` wherever a public page waits for something, instea
 
 ## Live checklist, file drop area and text documents
 
+Use `KnowledgeSources\StructuredText::from_html( VisitorContent::html( $post ) )` wherever a public page is handed to another service as text: it keeps headings, paragraphs and lists and leaves the page's furniture out. See [Structured text](docs/structured-text.md).
+
 Use `WpAdminComponents\LiveChecklist` when an owner should see every item of a running job move from waiting to done or skipped, and `WpAdminComponents\FileDrop` wherever an admin screen takes files. `KnowledgeSources\TextFile` reads an uploaded .txt file and `KnowledgeSources\GoogleDoc` a public Google Doc; both throw a `DomainException` whose message can be shown as it is. See [Live checklist](docs/live-checklist.md), [File drop area](docs/file-drop.md) and [Text documents](docs/text-documents.md).
 
 ## Settings that save themselves, admin loader and requests

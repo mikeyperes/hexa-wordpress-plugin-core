@@ -6,6 +6,8 @@ can opt in all public records with true. Posts and pages always require explicit
 IDs. Private, draft, password-protected and unselected posts are excluded.
 The module makes no remote requests and registers no public API. The folder also holds the
 readers for uploaded text files and public Google Docs: see [text documents](text-documents.md).
+The `text` of a document is one flat line; for the same page with its headings and lists, see
+[structured text](structured-text.md).
 
 ```php
 use Hexa\PluginCore\KnowledgeSources\KnowledgeSources;

@@ -1,3 +1,9 @@
+## 3.75.0 - 2026-12-31
+
+- Read a public post the way a signed-out visitor gets it (`KnowledgeSources\VisitorContent`): the page Elementor draws, or the stored content with its synced patterns, without running a shortcode and without forms, menus and lists of posts.
+- Write markup as plain text that keeps its headings, paragraphs, lists and table rows (`KnowledgeSources\StructuredText`).
+- Draw an Elementor page as a signed-out visitor in one place (`PublicComponents\ElementorVisitorHtml`); the search index uses it too.
+
 ## 3.74.0 - 2026-12-31
 
 - Add settings that save themselves (`WpAdminComponents\AutoSave`): every change is stored when it is made and confirmed beside it, one request at a time, without a Save button.
