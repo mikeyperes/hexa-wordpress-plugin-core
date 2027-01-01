@@ -1,3 +1,7 @@
+## 3.76.0 - 2027-01-01
+
+- Add the connection between a podcast site and the press release wire (`PressReleaseSyndication\PodcastProtocol`): the request, the proof that it came from the site itself, and the answer, used by both plugins.
+
 ## 3.75.1 - 2026-12-31
 
 - Read pages from an admin request as fast as from a job: Elementor no longer writes each page's stylesheet into the markup (`KnowledgeSources\VisitorContent`).
