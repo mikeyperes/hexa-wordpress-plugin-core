@@ -51,7 +51,7 @@ final class Elementor_Stand_In {
     /** Draw the page and note who is looking and whether the cache is off. */
     public function get_builder_content_for_display( $id ) {
         if ( 6 === $id ) { throw new Error( 'broken widget' ); }
-        $this->seen = [ 'user' => $GLOBALS['user'], 'cache' => $GLOBALS['filters']['pre_option_elementor_element_cache_ttl'](), 'shortcode' => $GLOBALS['filters']['pre_do_shortcode_tag']() ];
+        $this->seen = [ 'user' => $GLOBALS['user'], 'cache' => $GLOBALS['filters']['pre_option_elementor_element_cache_ttl'](), 'shortcode' => $GLOBALS['filters']['pre_do_shortcode_tag'](), 'admin' => $GLOBALS['filters']['wp_doing_ajax']() ];
         $draw = function ( array $elements ) use ( &$draw ) {
             return implode( '', array_map( fn( $one ) => ( $one['html'] ?? '' ) . $draw( $one['elements'] ?? [] ), $elements ) );
         };
@@ -85,5 +85,5 @@ check_text( StructuredText::from_html( VisitorContent::html( new WP_Post( 1, "Fi
 $blocks = '<!-- wp:paragraph --><p>Before.</p><!-- /wp:paragraph --><!-- wp:block {"ref":40} /--><!-- wp:block {"ref":41} /--><!-- wp:latest-posts /-->';
 check_text( StructuredText::from_html( VisitorContent::html( new WP_Post( 2, $blocks ) ) ) === "Before.\n\nShared note.", 'a published pattern is read in its place, a draft is not' );
 check_text( StructuredText::from_html( VisitorContent::html( new WP_Post( 5, 'stored' ) ) ) === "## Areas we serve\n\nOne visit $25", 'an Elementor page is read as drawn, without menus, forms, lists of posts, shortcodes and buttons' );
-check_text( $stand_in->seen === [ 'user' => 0, 'cache' => 'disable', 'shortcode' => '' ] && 7 === $GLOBALS['user'] && [] === $GLOBALS['filters'], 'it is drawn for a signed-out visitor outside the cache, and everything is put back' );
+check_text( $stand_in->seen === [ 'user' => 0, 'cache' => 'disable', 'shortcode' => '', 'admin' => false ] && 7 === $GLOBALS['user'] && [] === $GLOBALS['filters'], 'it is drawn for a signed-out visitor outside the cache, and everything is put back' );
 check_text( StructuredText::from_html( VisitorContent::html( new WP_Post( 6, '<p>Stored text.</p>' ) ) ) === 'Stored text.' && 7 === $GLOBALS['user'] && [] === $GLOBALS['filters'], 'a page that cannot be drawn is read from its stored text' );

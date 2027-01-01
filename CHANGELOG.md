@@ -1,3 +1,7 @@
+## 3.75.1 - 2026-12-31
+
+- Read pages from an admin request as fast as from a job: Elementor no longer writes each page's stylesheet into the markup (`KnowledgeSources\VisitorContent`).
+
 ## 3.75.0 - 2026-12-31
 
 - Read a public post the way a signed-out visitor gets it (`KnowledgeSources\VisitorContent`): the page Elementor draws, or the stored content with its synced patterns, without running a shortcode and without forms, menus and lists of posts.

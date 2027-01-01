@@ -13,7 +13,7 @@ classes do not check that again.
 ## What is read
 
 - A page built with Elementor is drawn by Elementor for a signed-out visitor. Elementor's own cache is neither read nor
-  written meanwhile, and the previous user and post are restored. If a widget breaks, the text stored with the post is read.
+  written meanwhile, WordPress answers that this is no admin request, and the previous user and post are restored. If a widget breaks, the text stored with the post is read.
 - Any other post is read from its stored content, with its published synced patterns in place.
 - Shortcodes never run, and what they enclose is left out: one that sends signed-out visitors away would end the job.
 

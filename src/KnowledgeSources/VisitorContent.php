@@ -32,6 +32,12 @@ final class VisitorContent {
             // Elementor keeps what it draws and shows it to visitors. This shortened page must neither be kept nor come from there.
             'pre_option_elementor_element_cache_ttl' => static fn() => 'disable',
             'pre_do_shortcode_tag' => static fn() => '',
+            // Summary: draws the page as an ordinary page view, also from a button in the admin.
+            // Issue: in an admin request Elementor wrote every page's whole stylesheet into it, so reading 495 pages took 84
+            // seconds instead of about 20, and the styles were thrown away with the markup.
+            // Solution: answer "no" while the page is drawn; a visitor never gets it from an admin request either.
+            // Test: tests/structured-text.php.
+            'wp_doing_ajax' => static fn() => false,
             'elementor/frontend/builder_content_data' => static fn( $elements ) => self::without_furniture( (array) $elements ),
         ];
         foreach ( $filters as $hook => $filter ) {
