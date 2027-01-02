@@ -3,7 +3,7 @@
 declare( strict_types=1 );
 
 $GLOBALS['gallery_hooks'] = [];
-$GLOBALS['gallery_values'] = [ 'user_144' => [ 101, 202 ] ];
+$GLOBALS['gallery_values'] = [ 'host_photos' => [ 101, 202 ] ];
 
 function sanitize_key( mixed $value ): string { return preg_replace( '/[^a-z0-9_\-]/', '', strtolower( (string) $value ) ) ?: ''; }
 function sanitize_html_class( mixed $value ): string { return preg_replace( '/[^a-zA-Z0-9_-]/', '', (string) $value ) ?: ''; }
@@ -11,7 +11,6 @@ function esc_attr( mixed $value ): string { return htmlspecialchars( (string) $v
 function esc_html( mixed $value ): string { return htmlspecialchars( (string) $value, ENT_QUOTES ); }
 function esc_url( mixed $value ): string { return filter_var( (string) $value, FILTER_SANITIZE_URL ) ?: ''; }
 function add_action( string $hook, mixed $callback ): void { $GLOBALS['gallery_hooks'][ $hook ] = $callback; }
-function acf_get_form_data( string $key ): string { return 'post_id' === $key ? 'user_144' : ''; }
 function current_user_can( string $capability, mixed ...$args ): bool { return 'edit_user' === $capability && 144 === ( $args[0] ?? 0 ); }
 function admin_url( string $path = '' ): string { return 'https://example.test/wp-admin/' . ltrim( $path, '/' ); }
 function wp_create_nonce( string $action ): string { return 'nonce-' . md5( $action ); }
@@ -22,8 +21,9 @@ function wp_get_attachment_image_src( int $attachment_id, string $size ): array 
 function get_the_title( int $attachment_id ): string { return 'Image ' . $attachment_id; }
 function wp_parse_url( string $url, int $component = -1 ): string|int|array|null|false { return parse_url( $url, $component ); }
 function wp_basename( string $path ): string { return basename( $path ); }
-function get_field( string $field_key, string $context, bool $format = true ): array { return $GLOBALS['gallery_values'][ $context ] ?? []; }
-function update_field( string $field_key, array $value, string $context ): bool { $GLOBALS['gallery_values'][ $context ] = $value; return true; }
+function get_user_meta( int $user_id, string $key, bool $single = false ): mixed { return 144 === $user_id ? ( $GLOBALS['gallery_values'][ $key ] ?? '' ) : ''; }
+function update_metadata( string $type, int $id, string $key, mixed $value ): bool { $GLOBALS['gallery_values'][ $key ] = $value; return 'user' === $type && 144 === $id; }
+function wp_slash( mixed $value ): mixed { return $value; }
 function is_wp_error( mixed $value ): bool { return $value instanceof WP_Error; }
 
 class WP_Error {
@@ -51,7 +51,10 @@ $module = new AcfGalleryDetailsModule(
 );
 $module->register();
 
-$render_hook = 'acf/render_field/key=field_host_photos';
+\Hexa\PluginCore\Fields\FieldGroups::add( [ 'key' => 'group_host', 'title' => 'Host', 'fields' => [ [ 'key' => 'field_host_photos', 'name' => 'host_photos', 'type' => 'gallery' ] ] ] );
+( new ReflectionProperty( \Hexa\PluginCore\Fields\Form::class, 'data' ) )->setValue( null, [ 'post_id' => 'user_144' ] );
+
+$render_hook = 'hexa_fields/render_field/key=field_host_photos';
 $ajax_hook   = 'wp_ajax_' . $module->ajax_action();
 if ( ! isset( $GLOBALS['gallery_hooks'][ $render_hook ], $GLOBALS['gallery_hooks'][ $ajax_hook ] ) ) {
     fwrite( STDERR, "FAIL: Generic ACF render and AJAX hooks were not registered.\n" );
@@ -82,13 +85,13 @@ foreach ( $checks as $message => $passed ) {
 }
 
 $removed = $module->remove_attachment( 101, 'user_144' );
-if ( is_wp_error( $removed ) || [ 202 ] !== $GLOBALS['gallery_values']['user_144'] || true !== ( $removed['changed'] ?? false ) ) {
+if ( is_wp_error( $removed ) || [ 202 ] !== array_map( 'intval', (array) $GLOBALS['gallery_values']['host_photos'] ) || true !== ( $removed['changed'] ?? false ) ) {
     fwrite( STDERR, "FAIL: Generic removal did not persist the remaining ACF gallery IDs.\n" );
     exit( 1 );
 }
 
 $unsaved = $module->remove_attachment( 303, 'user_144' );
-if ( is_wp_error( $unsaved ) || false !== ( $unsaved['changed'] ?? true ) || [ 202 ] !== $GLOBALS['gallery_values']['user_144'] ) {
+if ( is_wp_error( $unsaved ) || false !== ( $unsaved['changed'] ?? true ) || [ 202 ] !== array_map( 'intval', (array) $GLOBALS['gallery_values']['host_photos'] ) ) {
     fwrite( STDERR, "FAIL: Unsaved gallery removal was not idempotent.\n" );
     exit( 1 );
 }

@@ -11,11 +11,13 @@ $GLOBALS['dn_fields'] = [
     'zero'        => 0,
     'empty_array' => [],
 ];
+$GLOBALS['dn_meta'][7] += $GLOBALS['dn_fields'];
 function absint( mixed $value ): int { return abs( (int) $value ); }
 function wp_strip_all_tags( string $value, bool $remove_breaks = false ): string { return strip_tags( $value ); }
 function esc_url_raw( string $value ): string { return $value; }
 function sanitize_email( string $value ): string { return strtolower( $value ); }
-function get_field( string $name, mixed $context ): mixed { return $GLOBALS['dn_fields'][ $name ] ?? ''; }
+function get_the_ID(): int { return 7; }
+function in_the_loop(): bool { return true; }
 function get_post_meta( int $id, string $key, bool $single = true ): mixed { return $GLOBALS['dn_meta'][ $id ][ $key ] ?? ''; }
 function wp_get_attachment_image_src( int $id, string $size ): array|false {
     if ( 8 === $id && 'full' !== $size ) {

@@ -21,16 +21,18 @@ Purpose:
 
 ```text
 PageStructureManager
+PageSetupService (internal collaborator)
 PageStructureMenuService (internal collaborator)
 PageStructureTemplateService (internal collaborator)
 SiteStructureAjaxController
 SiteStructureRenderer
 SiteStructureScriptRenderer (internal collaborator)
+SiteMenuScript, PageListStyles, ShortcodeReference (internal parts of the screen)
 ```
 
 ## Internal Architecture
 
-Host integrations continue to use only `PageStructureManager`, `SiteStructureAjaxController`, and `SiteStructureRenderer`. The manager preserves its full public API while delegating menu operations to `PageStructureMenuService` and template/workspace operations to `PageStructureTemplateService`. The renderer builds the host-safe payload and delegates only its browser runtime to `SiteStructureScriptRenderer`.
+Host integrations continue to use only `PageStructureManager`, `SiteStructureAjaxController`, and `SiteStructureRenderer`. The manager preserves its full public API while delegating finding, making and placing pages to `PageSetupService`, menu operations to `PageStructureMenuService` and template/workspace operations to `PageStructureTemplateService`. The renderer builds the host-safe payload and delegates only its browser runtime to `SiteStructureScriptRenderer`.
 
 ## Host Responsibilities
 

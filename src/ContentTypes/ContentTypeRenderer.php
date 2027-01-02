@@ -112,9 +112,9 @@ final class ContentTypeRenderer {
         <div class="hpc-content-type-form" data-content-type-id="<?php echo esc_attr( $definition['id'] ); ?>">
             <?php echo $cpt_card; ?>
 
-            <section class="hpc-content-type-acf-siblings" aria-label="<?php echo esc_attr( 'field groups for ' . $post['plural'] ); ?>">
+            <section class="hpc-content-type-acf-siblings" aria-label="<?php echo esc_attr( 'Field groups for ' . $post['plural'] ); ?>">
                 <header class="hpc-content-type-acf-siblings-heading">
-                    <h4>field groups for <?php echo esc_html( $post['plural'] ); ?></h4>
+                    <h4>Field groups for <?php echo esc_html( $post['plural'] ); ?></h4>
                     <p>These ACF groups belong to the <span class="hpc-code"><?php echo esc_html( $post['key'] ); ?></span> CPT.</p>
                 </header>
 

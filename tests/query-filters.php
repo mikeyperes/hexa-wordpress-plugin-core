@@ -79,11 +79,8 @@ final class AreaOptionsStub {
     }
 }
 
-function acf_get_field( string $name ): ?array {
-    return 'cost' === $name ? [ 'name' => 'cost', 'choices' => [ 'free' => 'Free', 'paid' => 'Paid' ] ] : null;
-}
-
 require __DIR__ . '/support/fields.php';
+\Hexa\PluginCore\Fields\FieldGroups::add( [ 'key' => 'group_event', 'title' => 'Event', 'fields' => [ [ 'key' => 'field_cost', 'name' => 'cost', 'type' => 'select', 'choices' => [ 'free' => 'Free', 'paid' => 'Paid' ] ] ] ] );
 foreach ( [ 'PublicComponents/ProfileValues', 'QueryFilter/QueryFilterType', 'QueryFilter/MetaFilterType', 'QueryFilter/TaxonomyFilterType', 'QueryFilter/DateRangeFilterType', 'QueryFilter/CallbackFilterType', 'QueryFilter/AuthorFilterType', 'QueryFilter/PostTypeFilterType', 'QueryFilter/QuerySql', 'QueryFilter/QueryFilterTypes', 'QueryFilter/QueryFilterSet' ] as $class ) {
     require $root . '/src/' . $class . '.php';
 }

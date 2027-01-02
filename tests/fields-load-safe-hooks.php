@@ -26,7 +26,7 @@ spl_autoload_register( static function ( string $class ): void {
 	}
 } );
 ( $GLOBALS['hooks']['plugins_loaded'][0] )();
-in_array( $callback, $GLOBALS['hooks']['acf/prepare_field'] ?? [], true ) && in_array( $callback, $GLOBALS['hooks']['hexa_fields/prepare_field'] ?? [], true ) || $fail( 'On plugins_loaded the callback listens on acf/ and hexa_fields/.' );
+in_array( $callback, $GLOBALS['hooks']['hexa_fields/prepare_field'] ?? [], true ) && ! isset( $GLOBALS['hooks']['acf/prepare_field'] ) || $fail( 'On plugins_loaded the callback listens on hexa_fields/ and never on acf/.' );
 
 hexa_fields_on( 'save_post', $callback );
 in_array( $callback, $GLOBALS['hooks']['hexa_fields/save_post'] ?? [], true ) || $fail( 'Once Core is loaded, hexa_fields_on() registers at once.' );

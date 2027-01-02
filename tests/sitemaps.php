@@ -8,6 +8,7 @@ function home_url($p){return 'https://example.test'.$p;}
 function get_post_types($q,$format){return ['post'=>(object)['labels'=>(object)['name'=>'Posts']]];}
 function get_post_type_object($n){return null;}
 function get_taxonomies($q,$format){return ['category'=>(object)['labels'=>(object)['name'=>'Categories']],'post_tag'=>(object)['labels'=>(object)['name'=>'Tags']]];}
+function get_taxonomy($n){return false;}
 function get_terms($q){return 'count'===($q['fields']??'')?3:[(object)['count'=>1],(object)['count'=>3],(object)['count'=>5]];}
 function is_wp_error($v){return false;}
 function apply_filters($n,$v,...$args){global $hooks;return isset($hooks[$n])?$hooks[$n]($v,...$args):$v;}
@@ -24,6 +25,7 @@ $wpdb=new class {public $posts='wp_posts';public function get_col($q){return [1,
 require dirname(__DIR__).'/src/CoreContracts/ModuleInterface.php';
 require dirname(__DIR__).'/src/WpAdminAjax/AjaxGuard.php';
 require dirname(__DIR__).'/src/WpAdminAjax/AjaxActionRegistry.php';
+require dirname(__DIR__).'/src/Sitemaps/SitemapProviders.php';
 require dirname(__DIR__).'/src/Sitemaps/RecommendationRegistry.php';
 require dirname(__DIR__).'/src/Sitemaps/SitemapModule.php';
 use Hexa\PluginCore\Sitemaps\RecommendationRegistry as R;

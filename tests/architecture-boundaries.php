@@ -24,15 +24,22 @@ $root = dirname( __DIR__ );
 require $root . '/src/GettingStartedChecklist/GettingStartedChecklistAssets.php';
 require $root . '/src/SiteStructure/PageStructureMenuService.php';
 require $root . '/src/SiteStructure/PageStructureTemplateService.php';
+require $root . '/src/SiteStructure/PageRedirects.php';
+require $root . '/src/SiteStructure/PageSetupService.php';
 require $root . '/src/SiteStructure/PageStructureManager.php';
+require $root . '/src/SiteStructure/SiteMenuScript.php';
 require $root . '/src/SiteStructure/SiteStructureScriptRenderer.php';
 
 $bounded_files = [
     'src/GettingStartedChecklist/GettingStartedChecklistRenderer.php',
     'src/GettingStartedChecklist/GettingStartedChecklistAssets.php',
     'src/SiteStructure/PageStructureManager.php',
+    'src/SiteStructure/PageSetupService.php',
     'src/SiteStructure/PageStructureMenuService.php',
     'src/SiteStructure/PageStructureTemplateService.php',
+    'src/SiteStructure/PageListStyles.php',
+    'src/SiteStructure/ShortcodeReference.php',
+    'src/SiteStructure/SiteMenuScript.php',
     'src/SiteStructure/SiteStructureRenderer.php',
     'src/SiteStructure/SiteStructureScriptRenderer.php',
 ];
@@ -75,6 +82,20 @@ $expected_methods = [
     'page_payload',
     'page_workspace_payload',
     'pages',
+    'owns',
+    'resolve_page_id',
+    'place_under_parent',
+    'find_page_by_slug',
+    'find_page_by_pattern',
+    'missing_facts',
+    'ensure_page',
+    'ensure_pages',
+    'unavailable_reason',
+    'is_custom_design',
+    'site_type_edit_url',
+    'enabled_option',
+    'is_enabled',
+    'set_enabled',
     'save_template',
     'stored_template',
     'template_content',

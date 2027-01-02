@@ -43,6 +43,10 @@ function wp_editor( string $content, string $editor_id, array $settings = [] ): 
     echo '<textarea id="' . esc_attr( $editor_id ) . '">' . esc_textarea( $content ) . '</textarea>';
 }
 
+function wp_kses_post( mixed $value ): string {
+    return (string) $value;
+}
+
 function wp_json_encode( mixed $value ): string {
     return (string) json_encode( $value );
 }
@@ -53,8 +57,13 @@ function admin_url( string $path = '' ): string {
 
 require dirname( __DIR__ ) . '/src/SiteStructure/PageStructureMenuService.php';
 require dirname( __DIR__ ) . '/src/SiteStructure/PageStructureTemplateService.php';
+require dirname( __DIR__ ) . '/src/SiteStructure/PageRedirects.php';
+require dirname( __DIR__ ) . '/src/SiteStructure/PageSetupService.php';
 require dirname( __DIR__ ) . '/src/SiteStructure/PageStructureManager.php';
+require dirname( __DIR__ ) . '/src/SiteStructure/SiteMenuScript.php';
 require dirname( __DIR__ ) . '/src/SiteStructure/SiteStructureScriptRenderer.php';
+require dirname( __DIR__ ) . '/src/SiteStructure/PageListStyles.php';
+require dirname( __DIR__ ) . '/src/SiteStructure/ShortcodeReference.php';
 require dirname( __DIR__ ) . '/src/SiteStructure/SiteStructureRenderer.php';
 use Hexa\PluginCore\SiteStructure\PageStructureManager;
 use Hexa\PluginCore\SiteStructure\SiteStructureRenderer;

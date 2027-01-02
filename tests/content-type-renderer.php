@@ -139,7 +139,7 @@ content_type_renderer_assert( ! str_contains( $html, 'hpc-content-type-mini-stat
 content_type_renderer_assert( str_contains( $html, 'Labels and URL' ), 'Editable labels and URL should remain visible.' );
 content_type_renderer_assert( str_contains( $html, '<summary>CPT technical details</summary>' ), 'Secondary CPT metadata should remain inside the parent CPT section.' );
 content_type_renderer_assert( str_contains( $html, '<section class="hpc-content-type-acf-siblings"' ), 'The ACF collection should render as a sibling outside the CPT accordion.' );
-content_type_renderer_assert( str_contains( $html, 'ACF field groups for Press Releases' ), 'The ACF collection should identify its owning CPT.' );
+content_type_renderer_assert( str_contains( $html, '<h4>Field groups for Press Releases</h4>' ), 'The ACF collection should identify its owning CPT.' );
 content_type_renderer_assert( 2 === substr_count( $html, '<details class="hpc-detail-card hpc-content-type-acf-group">' ), 'Every ACF group should render as its own child accordion.' );
 content_type_renderer_assert( ! preg_match( '/<details class="hpc-detail-card hpc-content-type-acf-group"[^>]*\sopen(?:\s|>)/', $html ), 'ACF child accordions must be collapsed by default.' );
 content_type_renderer_assert( str_contains( $html, '<span class="hpc-detail-card-title">Press Release Fields</span>' ) && str_contains( $html, '<span class="hpc-detail-card-title">Distribution Fields</span>' ), 'ACF headers should show the actual field-group titles without prefixes.' );

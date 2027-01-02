@@ -1,3 +1,9 @@
+## 3.76.1 - 2027-01-01
+
+- The heading over a content type's field groups starts with a capital again.
+- Finding, making and placing pages is a class of its own (`SiteStructure\PageSetupService`), as are the shortcode list (`ShortcodeReference`), the page list's styles (`PageListStyles`) and the menu script (`SiteMenuScript`). `PageStructureManager` and `SiteStructureRenderer` keep every public method.
+- The test suite follows Core's own field storage and passes as a whole with `php tests/run.php`; tests that need WordPress or a PDF library are named at its end.
+
 ## 3.76.0 - 2027-01-01
 
 - Add the connection between a podcast site and the press release wire (`PressReleaseSyndication\PodcastProtocol`): the request, the proof that it came from the site itself, and the answer, used by both plugins.

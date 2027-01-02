@@ -54,6 +54,7 @@ $config = new Hexa\PluginCore\PluginUpdates\UpdaterConfig( [
 $package_for = static function ( string $requires, ?array $release_body = null ) use ( $config ): array {
     $GLOBALS['t_transients'] = [];
     $GLOBALS['t_http'] = [ 'https://raw.githubusercontent.com/' => [ 'code' => 200, 'body' => "/**\n * Version: 3.5.4\n * Requires PHP: $requires\n */" ] ];
+    $GLOBALS['t_http']['https://api.github.com/repos/mikeyperes/hexa-pr-wire-distributor/releases/latest'] = [ 'code' => 200, 'body' => json_encode( [ 'tag_name' => 'v3.5.4' ] ) ];
     if ( null !== $release_body ) { $GLOBALS['t_http']['https://api.github.com/repos/mikeyperes/hexa-pr-wire-distributor/releases/tags/v3.5.4'] = [ 'code' => 200, 'body' => json_encode( $release_body ) ]; }
     $client  = ( new ReflectionClass( GitHubVersionClient::class ) )->newInstanceWithoutConstructor();
     ( new ReflectionProperty( GitHubVersionClient::class, 'config' ) )->setValue( $client, $config );
@@ -64,10 +65,10 @@ $package_for = static function ( string $requires, ?array $release_body = null )
     return $m->invoke( $updater, '3.5.4' );
 };
 $modern = $package_for( '7.0' );
-$check( str_ends_with( $modern['package'], 'refs/heads/main.zip' ) && '7.0' === $modern['requires_php'], 'a site on newer PHP keeps the branch source' );
+$check( str_contains( $modern['package'], '3.5.4' ) && ! str_contains( $modern['package'], 'php74' ) && '7.0' === $modern['requires_php'], 'a site on newer PHP gets the release itself' );
 $old = $package_for( '99.0', $release );
 $check( str_ends_with( $old['package'], '-php74.zip' ) && '7.4' === $old['requires_php'], 'an older-PHP site gets the PHP 7.4 build' );
 $none = $package_for( '99.0', [ 'assets' => [ $release['assets'][0] ] ] );
-$check( str_ends_with( $none['package'], 'main.zip' ) && '99.0' === $none['requires_php'], 'without a PHP 7.4 build the real requirement is declared' );
+$check( str_contains( $none['package'], '3.5.4' ) && ! str_contains( $none['package'], 'php74' ) && '99.0' === $none['requires_php'], 'without a PHP 7.4 build the real requirement is declared' );
 
 exit( $failures > 0 ? 1 : 0 );

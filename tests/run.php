@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 $tests = glob( __DIR__ . '/*.php' ) ?: [];
 $tests = array_values( array_filter( $tests, static fn( string $path ): bool => basename( $path ) !== basename( __FILE__ ) ) );
+// A `-wp` test runs inside WordPress (`wp eval-file`) and the PDF test needs a host's PDF library: both are started by hand.
+$by_hand = array_values( array_filter( $tests, static fn( string $path ): bool => str_ends_with( $path, '-wp.php' ) || 'pdf-print-test.php' === basename( $path ) ) );
+$tests = array_values( array_diff( $tests, $by_hand ) );
 sort( $tests, SORT_STRING );
 
 $passed = 0;
@@ -17,4 +20,4 @@ foreach ( $tests as $test ) {
     $passed++;
 }
 
-echo "Core suite passed: {$passed} test files.\n";
+echo "Core suite passed: {$passed} test files. Started by hand: " . implode( ', ', array_map( 'basename', $by_hand ) ) . "\n";

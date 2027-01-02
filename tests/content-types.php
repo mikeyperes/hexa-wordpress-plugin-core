@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 $content_type_options = [];
 $registered_post_types = [];
-$registered_field_groups = [];
 $post_type_registration_calls = 0;
 
 function sanitize_key( mixed $value ): string {
@@ -36,10 +35,6 @@ function post_type_exists( string $key ): bool {
 }
 function register_taxonomy( string $key, array $post_types, array $args ): void {}
 function taxonomy_exists( string $key ): bool { return false; }
-function acf_add_local_field_group( array $definition ): void {
-    global $registered_field_groups;
-    $registered_field_groups[] = $definition;
-}
 
 $root = dirname( __DIR__ );
 require __DIR__ . '/support/fields.php';
@@ -96,6 +91,7 @@ $registry->add_many(
 $registrar = new ContentTypeRegistrar( $registry );
 $registrar->register_post_types();
 $registrar->register_acf_groups();
+$registered_field_groups = \Hexa\PluginCore\Fields\FieldGroups::native();
 
 content_type_assert( isset( $registered_post_types['book'] ), 'Owned content types must register through Core.' );
 content_type_assert( ! isset( $registered_post_types['organization'] ), 'External content types must never compete with their owning plugin.' );

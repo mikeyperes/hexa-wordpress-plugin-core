@@ -16,6 +16,7 @@ function sanitize_html_class( mixed $value ): string {
 
 $root = dirname( __DIR__ );
 require $root . '/src/WpAdminComponents/CoreUi.php';
+require $root . '/src/WpAdminComponents/CodeDisplay.php';
 require $root . '/src/WpAdminComponents/ScopedCssOverride.php';
 
 use Hexa\PluginCore\WpAdminComponents\ScopedCssOverride;
@@ -47,10 +48,11 @@ $checks = [
         && str_contains( $html, '<code>' . esc_html( $selector ) . '</code>' ),
     'Renders concise ordered instructions.' => str_contains( $html, '<li>Keep every rule scoped.</li>' )
         && str_contains( $html, '<li>Use one page body class.</li>' ),
-    'Renders escaped, pretty HTML and CSS code blocks.' => str_contains( $html, esc_html( $html_example ) )
-        && str_contains( $html, esc_html( $css_example ) )
-        && str_contains( $html, '<strong>HTML structure</strong>' )
-        && str_contains( $html, '<strong>CSS override</strong>' ),
+    'Renders escaped, pretty HTML and CSS code blocks.' => str_contains( $html, 'data-hpc-copy="' . esc_attr( $html_example ) . '"' )
+        && str_contains( $html, 'data-hpc-copy="' . esc_attr( $css_example ) . '"' )
+        && str_contains( $html, '<span class="hpc-code-display-title">HTML structure</span>' )
+        && str_contains( $html, '<span class="hpc-code-display-title">CSS override</span>' )
+        && ! str_contains( $html, $html_example ),
     'Renders an editable saved CSS field when a setting key is supplied.' => str_contains( $html, 'data-hpc-scoped-css-input' )
         && str_contains( $html, 'data-key="example_css_override"' )
         && str_contains( $html, 'example-setting' )

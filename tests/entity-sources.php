@@ -39,13 +39,8 @@ function get_edit_post_link( int $id, string $context = 'display' ): string { re
 function get_permalink( int $id ): string { return 'https://example.test/profile/' . $id; }
 function get_the_post_thumbnail_url( int $id, string $size = 'post-thumbnail' ): string { return ''; }
 function get_post_type_object( string $post_type ): object { return (object) [ 'labels' => (object) [ 'singular_name' => 'Verified Profile' ] ]; }
-function get_field( string $name, string|int $context ): mixed {
-    if ( 'entity_type' === $name && 'user_11' === $context ) return 'organization';
-    if ( 'legal_name' === $name && 22 === $context ) return 'Verified Person LLC';
-    return null;
-}
-function get_user_meta( int $user_id, string $key, bool $single = false ): mixed { return 'job_title' === $key ? 'Publisher' : ''; }
-function get_post_meta( int $post_id, string $key, bool $single = false ): mixed { return ''; }
+function get_user_meta( int $user_id, string $key, bool $single = false ): mixed { return [ 'job_title' => 'Publisher', 'entity_type' => 11 === $user_id ? 'organization' : '' ][ $key ] ?? ''; }
+function get_post_meta( int $post_id, string $key, bool $single = false ): mixed { return 22 === $post_id && 'legal_name' === $key ? 'Verified Person LLC' : ''; }
 
 $root = dirname( __DIR__ );
 require __DIR__ . '/support/fields.php';

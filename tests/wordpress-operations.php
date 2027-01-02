@@ -22,6 +22,26 @@ function get_plugins(): array { return $GLOBALS['wo_plugins']; }
 function wp_get_themes(): array { return $GLOBALS['wo_themes']; }
 function flush_rewrite_rules( bool $hard = true ): void { $GLOBALS['wo_options']['rewrite_rules'] = [ '^sample/?$' => 'index.php?name=sample' ]; }
 
+// The discussion services read and close posts in the database itself; this stands in for it.
+function get_post_types( array $args = [], string $output = 'names' ): array { return [ 'post' ]; }
+function clean_post_cache( int $id ): void {}
+$wpdb = new class() {
+    public string $posts = 'wp_posts';
+    public function prepare( string $sql, mixed ...$values ): string { return $sql; }
+    public function get_col( string $sql ): array {
+        $open  = array_keys( array_filter( $GLOBALS['wo_posts'], static fn( array $post ): bool => 'closed' !== $post['comment_status'] || 'closed' !== $post['ping_status'] ) );
+        $limit = preg_match( '/LIMIT (\d+)/', $sql, $found ) ? (int) $found[1] : count( $open );
+        return array_slice( $open, 0, $limit );
+    }
+    public function query( string $sql ): int|false {
+        preg_match( '/IN \(([\d,]+)\)/', $sql, $found );
+        $ids = array_diff( array_map( 'intval', explode( ',', $found[1] ?? '' ) ), $GLOBALS['wo_undeletable_posts'] );
+        if ( [] === $ids ) return false;
+        foreach ( $ids as $id ) $GLOBALS['wo_posts'][ $id ] = [ 'comment_status' => 'closed', 'ping_status' => 'closed' ];
+        return count( $ids );
+    }
+};
+
 $root = dirname( __DIR__ );
 foreach ( [ 'DiscussionOperations', 'PermalinkOperations', 'AutoUpdatePolicy', 'UpdateOperations' ] as $class ) require $root . '/src/WordPressOperations/' . $class . '.php';
 
